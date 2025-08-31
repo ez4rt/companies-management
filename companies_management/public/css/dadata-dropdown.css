@@ -1,0 +1,128 @@
+.dadata-suggestions {
+    position: absolute;
+    z-index: 1000;
+    top: 0;
+    left: 100%;
+    margin-left: 8px;
+    width: 300px;
+    background: #fff;
+    border: 1px solid #e1e5e9;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+    opacity: 0;
+    transform: translateY(5px);
+    animation: fadeInUp 0.2s forwards;
+}
+
+.dadata-suggestion-item {
+    padding: 6px 8px;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f7fa;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.dadata-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.dadata-suggestion-item:hover,
+.dadata-suggestion-item.active {
+    background-color: #f0f4f8;
+    color: #1a202c;
+}
+
+.dadata-suggestion-main {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.dadata-suggestion-details {
+    font-size: 11px;
+    color: #7f8c8d;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    line-height: 1.2;
+}
+
+.dadata-suggestion-inn {
+    color: #28a745;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.dadata-loading,
+.dadata-no-results,
+.dadata-error {
+    padding: 1rem;
+    text-align: center;
+    color: #7f8c8d;
+    font-style: italic;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.dadata-error {
+    color: #e74c3c;
+}
+
+.dadata-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #3498db;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+.dadata-highlight {
+    background-color: #fff3cd;
+    font-weight: 700;
+    padding: 0 0.25rem;
+    border-radius: 2px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.dadata-suggestions {
+    opacity: 0;
+    transform: translateY(5px);
+    animation: fadeInUp 0.2s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dadata-suggestion-item:not(.active):not(:hover) {
+    color: rgba(128, 128, 128, 0.6);
+}
+
+.dadata-suggestion-item:not(.active):not(:hover) .dadata-suggestion-main,
+.dadata-suggestion-item:not(.active):not(:hover) .dadata-suggestion-details,
+.dadata-suggestion-item:not(.active):not(:hover) .dadata-suggestion-inn {
+    color: rgba(128, 128, 128, 0.6);
+}
